@@ -1,0 +1,27 @@
+import 'package:vnb_ban_hang/features/product/data/models/branch.model.dart';
+
+List<BranchModel> branchList = [
+  BranchModel(id: "96", name: "VNB Super Center"),
+  BranchModel(id: "78", name: "VNB PREMIUM Quận 1"),
+  BranchModel(id: "88", name: "VNB PREMIUM Quận 11"),
+  BranchModel(id: "97", name: "VNB PREMIUM Gò Vấp"),
+  BranchModel(id: "90", name: "VNB PREMIUM Quận 6"),
+  BranchModel(id: "92", name: "VNB PREMIUM Quận 7"),
+  BranchModel(id: "91", name: "VNB PREMIUM Quận 8"),
+  BranchModel(id: "93", name: "VNB PREMIUM Quận 10"),
+  BranchModel(id: "80", name: "VNB Bình Thạnh"),
+  BranchModel(id: "81", name: "VNB Tân Bình"),
+  BranchModel(id: "83", name: "VNB Quận 9"),
+  BranchModel(id: "84", name: "VNB Quận 12"),
+  BranchModel(id: "87", name: "VNB Thủ Đức"),
+  BranchModel(id: "86", name: "VNB Bình Tân"),
+  BranchModel(id: "85", name: "VNB Hóc Môn"),
+  BranchModel(id: "82", name: "VNB Nhà Bè"),
+  BranchModel(id: "89", name: "VNB Quận 5"),
+  BranchModel(id: "79", name: "VNB Quận 4"),
+  BranchModel(id: "77", name: "VNB Quận 3"),
+  BranchModel(id: "95", name: "VNB Vũng Tàu"),
+  BranchModel(id: "94", name: "VNB Biên Hòa"),
+  BranchModel(id: "75", name: "VNB Bình Dương"),
+  BranchModel(id: "76", name: "VNB Long Khánh"),
+];

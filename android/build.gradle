@@ -1,0 +1,89 @@
+plugins {
+  id 'com.google.gms.google-services' version '4.4.3' apply false
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Force resolution for ML Kit dependencies
+subprojects {
+    project.configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'com.google.mlkit' && 
+                details.requested.name == 'commons') {
+                details.useVersion '18.10.0'
+            }
+        }
+    }
+}
+
+// Force some AndroidX + Material versions to avoid lStar missing
+subprojects { subproject ->
+    project.configurations.all { cfg ->
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'com.google.android.material') {
+                if (details.requested.version == null || details.requested.version < '1.7.0') {
+                    details.useVersion '1.11.0'
+                }
+            }
+            if (details.requested.group == 'androidx.appcompat') {
+                if (details.requested.version == null || details.requested.version < '1.6.1') {
+                    details.useVersion '1.6.1'
+                }
+            }
+            if (details.requested.group == 'androidx.core') {
+                if (details.requested.version == null || details.requested.version < '1.12.0') {
+                    details.useVersion '1.12.0'
+                }
+            }
+        }
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+// Namespace fix for uni_links plugin (avoid afterEvaluate)
+subprojects { subproject ->
+    if (subproject.name == 'uni_links') {
+        subproject.pluginManager.withPlugin('com.android.library') {
+            def androidExt = subproject.extensions.findByName('android')
+            if (androidExt && (!androidExt.hasProperty('namespace') || androidExt.namespace == null)) {
+                androidExt.namespace = "name.avioli.unilinks"
+                println "[Fix] Applied namespace to module: ${subproject.path} -> ${androidExt.namespace}"
+            }
+        }
+    }
+}
+
+// Ensure all Android library modules use compileSdk/targetSdk 35 (avoid lStar issues)
+subprojects { subproject ->
+    subproject.plugins.withId('com.android.library') {
+        def androidExt = subproject.extensions.findByName('android')
+        if (androidExt != null) {
+            try {
+                androidExt.compileSdk = 35
+                if (androidExt.hasProperty('defaultConfig') && androidExt.defaultConfig != null) {
+                    androidExt.defaultConfig.minSdk = 21
+                    androidExt.defaultConfig.targetSdk = 35
+                }
+                println "[ForceSDK] ${subproject.path} -> compileSdk=${androidExt.compileSdk}"
+            } catch(Exception e) {
+                println "[ForceSDK][Warn] Could not set SDK for ${subproject.path}: ${e.message}"
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

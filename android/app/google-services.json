@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "19389097111",
+    "project_id": "vnb-project-e369e",
+    "storage_bucket": "vnb-project-e369e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:19389097111:android:9a3236a83a6488b5a3b5d2",
+        "android_client_info": {
+          "package_name": "com.example.vnb_ban_hang"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAT1l0N6ktd8C0X1hXAgMmGsDkA0T_Dhk0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
